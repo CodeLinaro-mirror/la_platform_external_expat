@@ -64,6 +64,7 @@ cc_library {
         // on aren't set, but our modifications to have one expat_config.h for
         // all targets rely on those defines.
         "-include stdio.h",
+        "-Wno-format",
     ],
 
     target: {
@@ -83,7 +84,10 @@ cc_library {
 
     stl: "none",
     local_include_dirs: ["lib"],
-    export_include_dirs: ["lib"],
+    export_include_dirs: [
+        ".",
+        "lib",
+    ],
 
     sanitize: {
         blocklist: "libexpat_blocklist.txt",
@@ -93,6 +97,7 @@ cc_library {
         "//apex_available:platform",
         "com.android.art",
         "com.android.art.debug",
+        "com.android.webapp",
     ],
     min_sdk_version: "apex_inherit",
 }
